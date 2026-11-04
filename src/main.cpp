@@ -17,25 +17,7 @@
 // CLK| LAT
 // OE | GND
 
-/* Default library pin configuration for the reference. You can redefine only ones you need later on object creation
-#define R1 25
-#define G1 26
-#define BL1 27
-#define R2 14
-#define G2 12
-#define BL2 13
-#define CH_A 23
-#define CH_B 19
-#define CH_C 5
-#define CH_D 17
-#define CH_E -1 // assign to any available pin if using panels with 1/32 scan
-#define CLK 16
-#define LAT 4
-#define OE 15
-*/
-
 // Configure for your panel(s) as appropriate!
-#define PIN_E 18
 #define PANEL_WIDTH 64
 #define PANEL_HEIGHT 64 // Panel height of 64 will required PIN_E to be defined.
 #define PANELS_NUMBER 1 // Number of chained panels, if just a single panel, obviously set to 1
@@ -64,10 +46,10 @@ void setup()
 {
   Serial.begin(BAUD_RATE);
 
-  // redefine pins if required
-  // HUB75_I2S_CFG::i2s_pins _pins={R1, G1, BL1, R2, G2, BL2, CH_A, CH_B, CH_C, CH_D, CH_E, LAT, OE, CLK};
-  HUB75_I2S_CFG mxconfig(PANEL_WIDTH, PANEL_HEIGHT, PANELS_NUMBER);
-  mxconfig.gpio.e = PIN_E;
+  HUB75_I2S_CFG::i2s_pins pins = {HUB75_R1_PIN, HUB75_G1_PIN, HUB75_B1_PIN, HUB75_R2_PIN, HUB75_G2_PIN, HUB75_B2_PIN,
+                                  HUB75_A_PIN, HUB75_B_PIN, HUB75_C_PIN, HUB75_D_PIN, HUB75_E_PIN,
+                                  HUB75_LAT_PIN, HUB75_OE_PIN, HUB75_CLK_PIN};
+  HUB75_I2S_CFG mxconfig(PANEL_WIDTH, PANEL_HEIGHT, PANELS_NUMBER, pins);
   mxconfig.driver = HUB75_I2S_CFG::FM6124;
   mxconfig.clkphase = false;
 
