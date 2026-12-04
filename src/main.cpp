@@ -38,6 +38,7 @@ const uint16_t blue = matrix.color565(0, 0, 255);
 const uint16_t magenta = matrix.color565(255, 0, 255);
 const uint16_t cyan = matrix.color565(0, 255, 255);
 const uint16_t white = matrix.color565(255, 255, 255);
+const uint16_t orange = matrix.color565(255, 128, 0);
 
 // serial debug port baud rate
 const unsigned int BAUD_RATE = 115200;
@@ -116,7 +117,7 @@ void loop()
   // digital time display
   strftime(buf, bufSize, "%H:%M", &timeinfo);
   zeroToO(buf);
-  centreText(buf, centreY - 17, yellow);
+  centreText(buf, centreY - 17, orange);
 
   // centre circle
   clockFaceInner();
